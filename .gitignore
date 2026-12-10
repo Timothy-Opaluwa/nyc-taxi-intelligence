@@ -1,0 +1,117 @@
+# ==========================================
+# NYC TAXI INTELLIGENCE
+# Professional Git Ignore Configuration
+# ==========================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+.secrets/
+secrets.toml
+*.pem
+*.key
+*.p12
+*service-account*.json
+*service_account*.json
+*credentials*.json
+*credential*.json
+*adc*.json
+*secret*.json
+application_default_credentials.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# dbt
+target/
+dbt_packages/
+dbt_internal_packages/
+profiles.yml
+.user.yml
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+.sparkStaging/
+checkpoints/
+
+# Local data and databases
+data/
+downloads/
+*.parquet
+*.csv.gz
+*.zip
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Testing and code quality
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Power BI temporary files
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Docker local overrides
+docker-compose.override.yml
+compose.override.yml
