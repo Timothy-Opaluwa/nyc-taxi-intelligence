@@ -1,0 +1,9 @@
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+
+environment = "dev"
+
+bucket_name = "your-globally-unique-bucket-name"
+
+warehouse_dataset_id = "nyc_taxi_warehouse"
+analytics_dataset_id = "nyc_taxi_analytics"
