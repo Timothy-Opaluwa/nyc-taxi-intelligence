@@ -115,3 +115,5 @@ Desktop.ini
 # Docker local overrides
 docker-compose.override.yml
 compose.override.yml
+# Spark connector binaries
+processing/jars/*.jar

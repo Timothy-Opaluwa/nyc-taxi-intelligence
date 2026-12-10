@@ -1,0 +1,31 @@
+{
+    "policy_version": "1.0.0",
+    "timezone": "America/New_York",
+    "thresholds": {
+        "maximum_trip_distance_miles": 100,
+        "maximum_trip_duration_seconds": 86400,
+        "minimum_passenger_count": 1,
+        "maximum_passenger_count": 6,
+        "maximum_absolute_fare_amount": 1000,
+        "maximum_absolute_total_amount": 1000,
+        "minimum_location_id": 1,
+        "maximum_location_id": 265
+    },
+    "financial_precision": {
+        "precision": 18,
+        "scale": 2
+    },
+    "dst_fallback_dates": [
+        "2024-11-03"
+    ],
+    "optional_columns": [
+        "passenger_count",
+        "RatecodeID",
+        "store_and_fwd_flag",
+        "congestion_surcharge",
+        "Airport_fee"
+    ],
+    "duplicate_policy": "preserve",
+    "missing_optional_value_policy": "preserve_null",
+    "negative_financial_value_policy": "preserve_and_flag"
+}
