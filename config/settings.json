@@ -1,0 +1,50 @@
+{
+  "project_name": "nyc-taxi-intelligence",
+  "pipeline_version": "1.0.0",
+  "source": {
+    "name": "NYC Taxi and Limousine Commission",
+    "base_url": "https://d37ci6vzurychx.cloudfront.net/trip-data",
+    "taxi_type": "yellow",
+    "start_year": 2024,
+    "start_month": 1,
+    "end_year": 2024,
+    "end_month": 12
+  },
+  "storage": {
+    "bronze_prefix": "bronze",
+    "silver_prefix": "silver",
+    "metadata_prefix": "metadata",
+    "quarantine_prefix": "quarantine",
+    "reference_prefix": "reference"
+  },
+  "download": {
+    "connect_timeout_seconds": 15,
+    "read_timeout_seconds": 120,
+    "max_attempts": 5,
+    "retry_min_wait_seconds": 2,
+    "retry_max_wait_seconds": 60,
+    "chunk_size_bytes": 1048576
+  },
+  "validation": {
+    "minimum_file_size_bytes": 1024,
+    "minimum_row_count": 1,
+    "checksum_algorithm": "sha256",
+    "required_columns": [
+      "VendorID",
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "passenger_count",
+      "trip_distance",
+      "PULocationID",
+      "DOLocationID",
+      "payment_type",
+      "fare_amount",
+      "tip_amount",
+      "total_amount"
+    ]
+  },
+  "bigquery": {
+    "warehouse_dataset": "nyc_taxi_warehouse",
+    "analytics_dataset": "nyc_taxi_analytics"
+  }
+}
