@@ -1,0 +1,72 @@
+﻿version: 2
+
+models:
+  - name: int_trip_metrics
+    description: >
+      Reusable trip-level analytical metrics derived from
+      validated yellow taxi staging records.
+      Preserves the original record grain, duplicates,
+      quality warnings and historical date exceptions.
+
+    columns:
+      - name: trip_record_count
+        description: >
+          Additive count of published trip records.
+          Does not represent deduplicated unique trips.
+
+      - name: accepted_record_count
+        description: >
+          Indicator equal to one for accepted records
+          and zero otherwise.
+
+      - name: flagged_record_count
+        description: >
+          Indicator equal to one for records with
+          quality warnings and zero otherwise.
+
+      - name: financial_eligible_count
+        description: >
+          Indicator identifying records eligible
+          for financial analysis.
+
+      - name: distance_eligible_count
+        description: >
+          Indicator identifying records eligible
+          for trip distance analysis.
+
+      - name: duration_eligible_count
+        description: >
+          Indicator identifying records eligible
+          for trip duration analysis.
+
+      - name: passenger_eligible_count
+        description: >
+          Indicator identifying records eligible
+          for passenger count analysis.
+
+      - name: eligible_tip_amount
+        description: >
+          Recorded tip amount in USD for financially
+          eligible records. Ineligible or missing
+          measurements remain null.
+
+      - name: eligible_duration_minutes
+        description: >
+          Trip duration in minutes for eligible records.
+          Ineligible or missing measurements remain null.
+
+      - name: pickup_time_band
+        description: >
+          Business-defined pickup time classification:
+          Overnight, Morning Rush, Midday, Evening Rush,
+          Late Evening or Unknown.
+
+      - name: day_type
+        description: >
+          Weekday, Weekend or Unknown classification
+          based on the pickup date.
+
+      - name: is_reporting_year_2024
+        description: >
+          Boolean indicator identifying records with
+          pickup dates within calendar year 2024.

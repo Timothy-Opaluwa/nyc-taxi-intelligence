@@ -1,0 +1,55 @@
+
+# NYC Taxi Intelligence
+# Professional analytics transformation layer
+
+name: 'nyc_taxi_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'nyc_taxi_analytics'
+
+# Prevent execution against unintended targets
+on-run-start:
+  - "{{ validate_target() }}"
+
+# Project directories
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Generated directories removed by dbt clean
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Model configuration
+models:
+  nyc_taxi_analytics:
+
+    +persist_docs:
+      relation: true
+      columns: true
+
+    staging:
+      +materialized: view
+      +tags: ["staging"]
+
+    intermediate:
+      +materialized: ephemeral
+      +tags: ["intermediate"]
+
+    marts:
+      core:
+        +materialized: table
+        +tags: ["marts", "core"]
+
+      business:
+        +materialized: table
+        +tags: ["marts", "business"]
+
+      operations:
+        +materialized: table
+        +tags: ["marts", "operations"]

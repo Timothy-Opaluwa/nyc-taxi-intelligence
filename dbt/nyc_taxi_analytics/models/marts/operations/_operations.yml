@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: mart_data_quality
+    description: >
+      Monthly data quality monitoring for NYC yellow taxi
+      records in 2024. Combines pickup-month quality metrics
+      with source-month publication audit metrics.
+
+    columns:
+      - name: month_start_date
+        description: First calendar day of the reporting month.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_trip_records
+        description: Published records within the pickup month.
+        data_tests:
+          - not_null
+
+      - name: accepted_records
+        description: Records classified as accepted.
+
+      - name: flagged_records
+        description: Records classified as flagged.
+
+      - name: acceptance_percentage
+        description: Percentage of accepted trip records.
+
+      - name: flagged_record_percentage
+        description: Percentage of flagged trip records.
+
+      - name: financial_eligibility_percentage
+        description: Percentage eligible for financial metrics.
+
+      - name: eligible_distance_coverage_percentage
+        description: Percentage with recorded eligible distances.
+
+      - name: eligible_duration_coverage_percentage
+        description: Percentage with recorded eligible durations.
+
+      - name: eligible_passenger_coverage_percentage
+        description: Percentage with recorded eligible passenger counts.
+
+      - name: source_published_records
+        description: Records published from the monthly source file.
+
+      - name: source_month_mismatch_records
+        description: Published records outside their source month.
+
+      - name: source_month_mismatch_percentage
+        description: Percentage outside the corresponding source month.
+
+  - name: mart_pipeline_health
+    description: >
+      Monthly warehouse publication health monitoring
+      for the twelve expected NYC yellow taxi source
+      periods in 2024. Identifies missing publications,
+      count discrepancies and publication completeness.
+
+    columns:
+      - name: month_start_date
+        description: First day of the expected source month.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source_period
+        description: Expected monthly source period.
+
+      - name: publication_records
+        description: Number of recorded publication audit entries.
+
+      - name: successful_publications
+        description: Number of successful publication entries.
+
+      - name: unsuccessful_publications
+        description: Number of recorded unsuccessful entries.
+
+      - name: expected_records
+        description: Expected records from successful publications.
+
+      - name: published_records
+        description: Inserted records from successful publications.
+
+      - name: record_count_difference
+        description: Expected records minus published records.
+
+      - name: publication_completeness_percentage
+        description: Published records divided by expected records.
+
+      - name: latest_successful_publication_at
+        description: Latest recorded successful publication timestamp.
+
+      - name: pipeline_health_status
+        description: Warehouse publication health classification.
+        data_tests:
+          - not_null

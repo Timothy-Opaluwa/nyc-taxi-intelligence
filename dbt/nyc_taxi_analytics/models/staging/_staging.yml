@@ -1,0 +1,336 @@
+
+version: 2
+
+models:
+  - name: stg_taxi_zones
+    description: >
+      Standardized NYC taxi zone reference data.
+      Provides a consistent geographical interface for
+      downstream dimensional models and analytical marts.
+      The intended grain is one record per taxi zone.
+
+    columns:
+      - name: location_id
+        description: >
+          Unique TLC taxi zone identifier used to join
+          taxi trips with geographical reference data.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: borough
+        description: >
+          Borough associated with the taxi zone.
+          Leading and trailing whitespace is removed.
+        data_tests:
+          - not_null
+
+      - name: zone
+        description: >
+          Geographical name of the taxi zone.
+          Leading and trailing whitespace is removed.
+        data_tests:
+          - not_null
+
+      - name: service_zone
+        description: >
+          TLC service area classification.
+          Missing values are preserved.
+
+
+  - name: stg_publication_audit
+    description: >
+      Standardized warehouse publication audit records.
+      Preserves operational metrics, execution identifiers,
+      integrity fingerprints and publication timestamps.
+      Supports pipeline observability, reconciliation,
+      operational monitoring and data lineage.
+      The intended grain is one record per publication.
+
+    columns:
+      - name: publication_id
+        description: Unique warehouse publication identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source_period
+        description: Original source reporting period.
+        data_tests:
+          - not_null
+
+      - name: processing_run_id
+        description: Identifier of the upstream processing run.
+        data_tests:
+          - not_null
+
+      - name: manifest_sha256
+        description: SHA-256 fingerprint of the processing manifest.
+        data_tests:
+          - not_null
+
+      - name: schema_sha256
+        description: SHA-256 fingerprint of the published schema.
+        data_tests:
+          - not_null
+
+      - name: staging_table_id
+        description: BigQuery staging table used for publication.
+
+      - name: load_job_id
+        description: Identifier of the BigQuery loading job.
+
+      - name: publication_job_id
+        description: Identifier of the BigQuery publication job.
+
+      - name: expected_rows
+        description: Expected number of records for publication.
+        data_tests:
+          - not_null
+
+      - name: deleted_rows
+        description: Number of existing records deleted during publication.
+        data_tests:
+          - not_null
+
+      - name: inserted_rows
+        description: Number of records inserted during publication.
+        data_tests:
+          - not_null
+
+      - name: accepted_rows
+        description: Number of accepted records.
+        data_tests:
+          - not_null
+
+      - name: flagged_rows
+        description: Number of records containing quality flags.
+        data_tests:
+          - not_null
+
+      - name: outside_source_month_rows
+        description: Number of records outside the original reporting month.
+        data_tests:
+          - not_null
+
+      - name: minimum_pickup_date
+        description: Earliest pickup date associated with the publication.
+
+      - name: maximum_pickup_date
+        description: Latest pickup date associated with the publication.
+
+      - name: status
+        description: Warehouse publication status.
+        data_tests:
+          - not_null
+
+      - name: published_at
+        description: Timestamp of the warehouse publication.
+        data_tests:
+          - not_null
+
+
+  - name: stg_yellow_trips
+    description: >
+      Standardized analytical interface for published NYC yellow
+      taxi trip records. Preserves all 59 silver warehouse columns,
+      intentional duplicates, data quality indicators, financial
+      adjustments and source lineage.
+
+      The intended grain is one record per published silver trip
+      record. The record fingerprint is not guaranteed to be unique.
+
+      Consumers should apply appropriate pickup_date filters to
+      support partition pruning and control query processing costs.
+
+      Records outside the intended reporting period are preserved
+      for traceability and operational data quality analysis.
+
+    columns:
+      - name: vendor_id
+        description: TLC identifier of the trip data provider.
+
+      - name: pickup_datetime
+        description: Recorded local date and time of passenger pickup.
+
+      - name: dropoff_datetime
+        description: Recorded local date and time of passenger dropoff.
+
+      - name: passenger_count
+        description: Original standardized passenger count.
+
+      - name: trip_distance_miles
+        description: Recorded trip distance in miles.
+
+      - name: rate_code_id
+        description: TLC rate classification identifier.
+
+      - name: store_and_fwd_flag
+        description: Indicates whether trip data was stored before transmission.
+
+      - name: pickup_location_id
+        description: TLC taxi zone identifier for passenger pickup.
+
+      - name: dropoff_location_id
+        description: TLC taxi zone identifier for passenger dropoff.
+
+      - name: payment_type_id
+        description: TLC payment method classification identifier.
+
+      - name: fare_amount
+        description: Standardized base fare amount in US dollars.
+
+      - name: extra
+        description: Recorded miscellaneous extra charges in US dollars.
+
+      - name: mta_tax
+        description: Recorded Metropolitan Transportation Authority tax.
+
+      - name: tip_amount
+        description: Recorded tip amount in US dollars.
+
+      - name: tolls_amount
+        description: Recorded toll charges in US dollars.
+
+      - name: improvement_surcharge
+        description: Recorded improvement surcharge in US dollars.
+
+      - name: total_amount
+        description: Original standardized total trip amount in US dollars.
+
+      - name: congestion_surcharge
+        description: Recorded congestion surcharge in US dollars.
+
+      - name: airport_fee
+        description: Recorded airport-related fee in US dollars.
+
+      - name: record_fingerprint
+        description: >
+          Content fingerprint used for record identification and
+          traceability. Identical records may share a fingerprint.
+
+      - name: rejection_reasons
+        description: Collection of rejection reasons assigned upstream.
+
+      - name: quality_warnings
+        description: Collection of data quality warnings assigned upstream.
+
+      - name: quality_status
+        description: >
+          Upstream quality classification for published records.
+          Expected values are ACCEPTED and FLAGGED.
+
+      - name: wall_clock_duration_seconds
+        description: >
+          Difference between recorded local pickup and dropoff
+          timestamps expressed in seconds.
+
+      - name: dst_ambiguous
+        description: Indicates potential daylight saving time ambiguity.
+
+      - name: source_year
+        description: Reporting year associated with the original source file.
+
+      - name: source_month
+        description: Reporting month associated with the original source file.
+
+      - name: source_period
+        description: Original source reporting period in YYYY-MM format.
+
+      - name: quality_policy_version
+        description: Version of the upstream data quality policy.
+
+      - name: is_financial_metric_eligible
+        description: Indicates eligibility under upstream financial metric rules.
+
+      - name: is_distance_metric_eligible
+        description: Indicates eligibility under upstream distance metric rules.
+
+      - name: is_duration_metric_eligible
+        description: Indicates eligibility under upstream duration metric rules.
+
+      - name: is_passenger_metric_eligible
+        description: Indicates eligibility under upstream passenger metric rules.
+
+      - name: is_source_month_aligned
+        description: Indicates whether pickup belongs to the source reporting month.
+
+      - name: source_filename
+        description: Name of the original source data file.
+
+      - name: source_object_uri
+        description: Cloud storage URI of the source object.
+
+      - name: source_generation
+        description: Cloud storage generation identifier of the source object.
+
+      - name: source_sha256
+        description: SHA256 checksum associated with the source file.
+
+      - name: source_ingestion_run_id
+        description: Identifier of the original ingestion execution.
+
+      - name: transformation_version
+        description: Version of the upstream transformation logic.
+
+      - name: pickup_date
+        description: >
+          Calendar date derived from the recorded pickup timestamp.
+          Physical partitioning column of the silver warehouse table.
+
+      - name: dropoff_date
+        description: Calendar date derived from the recorded dropoff timestamp.
+
+      - name: pickup_year
+        description: Calendar year derived from the pickup timestamp.
+
+      - name: pickup_month
+        description: Calendar month derived from the pickup timestamp.
+
+      - name: pickup_hour
+        description: Hour of the day derived from the pickup timestamp.
+
+      - name: pickup_day_of_week
+        description: Numeric day-of-week classification assigned upstream.
+
+      - name: pickup_day_name
+        description: Name of the pickup day of the week.
+
+      - name: is_weekend
+        description: Indicates whether pickup occurred during the weekend.
+
+      - name: trip_duration_seconds
+        description: Trip duration in seconds calculated by upstream processing.
+
+      - name: trip_duration_minutes
+        description: Trip duration in minutes calculated by upstream processing.
+
+      - name: average_speed_mph
+        description: Calculated average trip speed in miles per hour.
+
+      - name: fare_per_mile
+        description: Calculated fare amount per mile under upstream rules.
+
+      - name: tip_percentage
+        description: Calculated tip percentage under upstream rules.
+
+      - name: is_potential_financial_adjustment
+        description: >
+          Indicates a potential financial adjustment identified
+          during upstream processing.
+
+      - name: eligible_fare_amount
+        description: Fare amount prepared under financial metric eligibility rules.
+
+      - name: eligible_total_amount
+        description: Total amount prepared under financial metric eligibility rules.
+
+      - name: eligible_trip_distance_miles
+        description: Trip distance prepared under distance metric eligibility rules.
+
+      - name: eligible_passenger_count
+        description: Passenger count prepared under passenger metric eligibility rules.
+
+      - name: distance_category
+        description: Trip distance classification assigned by upstream processing.
+

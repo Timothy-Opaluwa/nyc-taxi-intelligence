@@ -117,3 +117,14 @@ docker-compose.override.yml
 compose.override.yml
 # Spark connector binaries
 processing/jars/*.jar
+
+# Dedicated dbt virtual environment
+.venv-dbt/
+
+# Airflow local configuration and logs
+orchestration/.env
+orchestration/logs/
+orchestration/runtime/
+
+# Local Power BI report
+dashboards/*.pbix

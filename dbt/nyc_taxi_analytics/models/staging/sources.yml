@@ -1,0 +1,222 @@
+
+version: 2
+
+sources:
+  - name: nyc_taxi_warehouse
+    description: >
+      Validated silver-layer warehouse for the NYC Taxi Intelligence
+      platform. Contains processed yellow taxi trip records,
+      geographical reference data and warehouse publication audit
+      information.
+
+    database: stellar-polymer-513812-r1
+    schema: nyc_taxi_warehouse
+
+    tables:
+      - name: silver_yellow_trips
+        description: >
+          Processed NYC yellow taxi trip records from the 2024
+          source files. Contains standardized trip attributes,
+          financial metrics, data quality indicators and source
+          lineage metadata. Partitioned daily by pickup_date.
+
+        columns:
+          - name: record_fingerprint
+            description: >
+              Deterministic record fingerprint used for record
+              identification and lineage. Not guaranteed to be unique.
+
+          - name: pickup_datetime
+            description: Local pickup date and time in New York.
+
+          - name: dropoff_datetime
+            description: Local drop-off date and time in New York.
+
+          - name: pickup_date
+            description: >
+              Pickup calendar date and physical BigQuery
+              partitioning column.
+
+          - name: pickup_location_id
+            description: TLC taxi zone identifier for the pickup location.
+
+          - name: dropoff_location_id
+            description: TLC taxi zone identifier for the drop-off location.
+
+          - name: vendor_id
+            description: Taxi technology provider identifier.
+
+          - name: payment_type_id
+            description: Identifier representing the payment method.
+
+          - name: trip_distance_miles
+            description: Reported trip distance in miles.
+
+          - name: trip_duration_seconds
+            description: Calculated trip duration in seconds.
+
+          - name: passenger_count
+            description: Reported number of passengers.
+
+          - name: fare_amount
+            description: Reported trip fare in US dollars.
+
+          - name: tip_amount
+            description: Reported tip amount in US dollars.
+
+          - name: total_amount
+            description: Reported total trip amount in US dollars.
+
+          - name: quality_status
+            description: Record-level data quality classification.
+
+          - name: rejection_reasons
+            description: Array containing record rejection reasons.
+
+          - name: quality_warnings
+            description: Array containing record quality warnings.
+
+          - name: is_financial_metric_eligible
+            description: Indicates eligibility for financial metrics.
+
+          - name: is_distance_metric_eligible
+            description: Indicates eligibility for distance metrics.
+
+          - name: is_duration_metric_eligible
+            description: Indicates eligibility for duration metrics.
+
+          - name: is_passenger_metric_eligible
+            description: Indicates eligibility for passenger metrics.
+
+          - name: eligible_fare_amount
+            description: Fare amount prepared for eligible financial metrics.
+
+          - name: eligible_total_amount
+            description: Total amount prepared for eligible financial metrics.
+
+          - name: eligible_trip_distance_miles
+            description: Trip distance prepared for eligible distance metrics.
+
+          - name: eligible_passenger_count
+            description: Passenger count prepared for eligible passenger metrics.
+
+          - name: source_period
+            description: Original source file reporting period.
+
+          - name: is_source_month_aligned
+            description: >
+              Indicates whether the pickup date aligns with
+              the original source reporting month.
+
+          - name: source_filename
+            description: Original source data filename.
+
+          - name: source_object_uri
+            description: Cloud storage URI of the source object.
+
+          - name: source_sha256
+            description: SHA-256 checksum associated with the source file.
+
+          - name: source_ingestion_run_id
+            description: Identifier of the original ingestion execution.
+
+          - name: quality_policy_version
+            description: Version of the applied data quality policy.
+
+          - name: transformation_version
+            description: Version of the upstream transformation logic.
+
+      - name: ref_taxi_zones
+        description: >
+          Official NYC Taxi and Limousine Commission geographical
+          reference data used to describe pickup and drop-off locations.
+
+        columns:
+          - name: location_id
+            description: Unique taxi zone identifier.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: borough
+            description: Borough associated with the taxi zone.
+            data_tests:
+              - not_null
+
+          - name: zone
+            description: Taxi zone name.
+            data_tests:
+              - not_null
+
+          - name: service_zone
+            description: Service area classification of the taxi zone.
+
+      - name: warehouse_publication_audit
+        description: >
+          Operational audit records tracking warehouse publication
+          executions, row reconciliation, source integrity and
+          publication status.
+
+        columns:
+          - name: publication_id
+            description: Identifier of the warehouse publication.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: source_period
+            description: Reporting period associated with the publication.
+            data_tests:
+              - not_null
+
+          - name: processing_run_id
+            description: Identifier of the upstream processing execution.
+
+          - name: manifest_sha256
+            description: SHA-256 fingerprint of the processing manifest.
+
+          - name: schema_sha256
+            description: SHA-256 fingerprint of the published schema.
+
+          - name: staging_table_id
+            description: BigQuery staging table used for publication.
+
+          - name: load_job_id
+            description: BigQuery data loading job identifier.
+
+          - name: publication_job_id
+            description: BigQuery warehouse publication job identifier.
+
+          - name: expected_rows
+            description: Expected number of records for publication.
+
+          - name: deleted_rows
+            description: Number of existing records deleted during publication.
+
+          - name: inserted_rows
+            description: Number of records inserted during publication.
+
+          - name: accepted_rows
+            description: Number of accepted records.
+
+          - name: flagged_rows
+            description: Number of records containing quality flags.
+
+          - name: outside_source_month_rows
+            description: Number of records outside the original source month.
+
+          - name: minimum_pickup_date
+            description: Earliest pickup date associated with the publication.
+
+          - name: maximum_pickup_date
+            description: Latest pickup date associated with the publication.
+
+          - name: status
+            description: Warehouse publication status.
+            data_tests:
+              - not_null
+
+          - name: published_at
+            description: Timestamp of the warehouse publication.
+            data_tests:
+              - not_null

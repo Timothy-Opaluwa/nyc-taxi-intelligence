@@ -1,0 +1,181 @@
+﻿version: 2
+
+models:
+  - name: dim_date
+    description: >
+      Calendar dimension covering 2000 through 2030.
+      Contains one row per calendar date and supports
+      time-based analytical reporting.
+
+    columns:
+      - name: date_day
+        description: Calendar date and natural primary key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_key
+        description: Integer date identifier in YYYYMMDD format.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: year
+        description: Calendar year.
+
+      - name: quarter
+        description: Calendar quarter from 1 to 4.
+
+      - name: month_number
+        description: Calendar month from 1 to 12.
+
+      - name: month_name
+        description: Full English month name.
+
+      - name: year_month
+        description: Reporting month in YYYY-MM format.
+
+      - name: iso_year
+        description: ISO week-numbering year.
+
+      - name: iso_week
+        description: ISO week number.
+
+      - name: day_of_month
+        description: Day number within the calendar month.
+
+      - name: day_of_week
+        description: Day number with Sunday equal to 1.
+
+      - name: day_name
+        description: Full English weekday name.
+
+      - name: is_weekend
+        description: True for Saturday and Sunday.
+
+      - name: month_start_date
+        description: First date of the calendar month.
+
+      - name: quarter_start_date
+        description: First date of the calendar quarter.
+
+      - name: week_start_date
+        description: Monday of the corresponding week.
+
+      - name: is_reporting_year_2024
+        description: Identifies the primary reporting year.
+
+  - name: dim_locations
+    description: >
+      NYC taxi geographical reference dimension.
+      Contains one row per taxi location ID and supports
+      both pickup and drop-off location analysis.
+
+    columns:
+      - name: location_id
+        description: Unique taxi location identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: borough
+        description: Borough associated with the taxi location.
+        data_tests:
+          - not_null
+
+      - name: zone
+        description: Taxi zone name.
+        data_tests:
+          - not_null
+
+      - name: service_zone
+        description: Taxi service zone classification.
+
+      - name: location_name
+        description: Combined borough and taxi zone display name.
+
+  - name: dim_payment
+    description: >
+      Payment method reference dimension for NYC yellow
+      taxi trip analysis. Includes an analytical fallback
+      identifier for missing or unmapped payment codes.
+
+    columns:
+      - name: payment_type_id
+        description: >
+          Unique payment identifier. The value -1 is
+          an analytical fallback rather than a source code.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_method
+        description: Human-readable payment method description.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_taxi_trips
+    description: >
+      Central NYC yellow taxi analytical fact table.
+      Contains one record per published silver trip record.
+      Preserves original records, including flagged records
+      and exceptional pickup dates.
+      Incrementally loaded using daily partition replacement.
+
+    columns:
+      - name: record_fingerprint
+        description: >
+          Source record fingerprint used for traceability.
+          Not a unique trip identifier.
+
+      - name: source_period
+        description: Original source file reporting period.
+
+      - name: pickup_date
+        description: Pickup date and daily partition field.
+
+      - name: pickup_location_id
+        description: Pickup taxi zone identifier.
+
+      - name: dropoff_location_id
+        description: Drop-off taxi zone identifier.
+
+      - name: source_payment_type_id
+        description: Original source payment type code.
+
+      - name: payment_type_id
+        description: Analytical payment identifier with fallback mapping.
+
+      - name: quality_status
+        description: Accepted or flagged silver record classification.
+
+      - name: trip_record_count
+        description: Additive count of published trip records.
+
+      - name: accepted_record_count
+        description: Indicator for accepted trip records.
+
+      - name: flagged_record_count
+        description: Indicator for flagged trip records.
+
+      - name: eligible_fare_amount
+        description: Eligible fare amount in USD.
+
+      - name: eligible_total_amount
+        description: Eligible recorded total trip charge in USD.
+
+      - name: eligible_tip_amount
+        description: Eligible recorded tip amount in USD.
+
+      - name: eligible_trip_distance_miles
+        description: Eligible trip distance in miles.
+
+      - name: eligible_duration_minutes
+        description: Eligible trip duration in minutes.
+
+      - name: eligible_passenger_count
+        description: Eligible recorded passenger count.
+
+      - name: is_reporting_year_2024
+        description: Indicates whether pickup occurred in 2024.

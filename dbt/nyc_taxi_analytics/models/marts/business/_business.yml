@@ -1,0 +1,172 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: >
+      Daily NYC yellow taxi business metrics for 2024.
+      Contains one row per pickup date, including trip volume,
+      eligible financial measurements, quality indicators,
+      and additive statistics for accurate aggregation.
+
+    columns:
+      - name: pickup_date
+        description: Unique daily reporting date.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_trip_records
+        description: Number of published trip records.
+        data_tests:
+          - not_null
+
+      - name: total_fare_amount
+        description: Sum of eligible recorded fares in USD.
+
+      - name: total_trip_charge_amount
+        description: Sum of eligible recorded trip charges in USD.
+
+      - name: total_recorded_tip_amount
+        description: Sum of eligible recorded tips in USD.
+
+      - name: average_fare_amount
+        description: Average of non-null eligible fare measurements.
+
+      - name: flagged_record_percentage
+        description: Percentage of daily records classified as flagged.
+
+  - name: mart_monthly_revenue
+    description: >
+      Monthly NYC yellow taxi business metrics derived from
+      the daily revenue mart. Includes weighted averages,
+      monthly financial totals and month-over-month growth.
+
+    columns:
+      - name: month_start_date
+        description: First calendar date of the reporting month.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_trip_records
+        description: Total published trip records for the month.
+        data_tests:
+          - not_null
+
+      - name: total_trip_charge_amount
+        description: Monthly eligible recorded trip charges in USD.
+
+      - name: average_fare_amount
+        description: Monthly weighted average eligible fare in USD.
+
+      - name: trip_volume_mom_growth_percentage
+        description: Percentage change in trip records from the previous month.
+
+      - name: trip_charges_mom_growth_percentage
+        description: Percentage change in recorded trip charges from the previous month.
+
+  - name: mart_location_performance
+    description: >
+      Daily pickup location performance for NYC yellow taxis
+      in 2024. Contains trip volume, eligible financial metrics,
+      distance, duration and data quality indicators.
+      Unmapped pickup locations are preserved.
+
+    columns:
+      - name: pickup_date
+        description: Calendar date of taxi pickup.
+        data_tests:
+          - not_null
+
+      - name: pickup_location_id
+        description: Original pickup location identifier.
+
+      - name: borough
+        description: Borough associated with the pickup location.
+        data_tests:
+          - not_null
+
+      - name: zone
+        description: Taxi pickup zone name.
+
+      - name: total_trip_records
+        description: Number of published trip records.
+        data_tests:
+          - not_null
+
+      - name: total_fare_amount
+        description: Total eligible recorded fares in USD.
+
+      - name: total_trip_charge_amount
+        description: Total eligible recorded trip charges in USD.
+
+      - name: total_recorded_tip_amount
+        description: Total eligible recorded tips in USD.
+
+      - name: average_trip_distance_miles
+        description: Average eligible trip distance in miles.
+
+      - name: average_trip_duration_minutes
+        description: Average eligible trip duration in minutes.
+
+      - name: flagged_record_percentage
+        description: Percentage of records classified as flagged.
+
+  - name: mart_trip_performance
+    description: >
+      Daily NYC yellow taxi trip performance for 2024,
+      aggregated by pickup hour, time band, day type,
+      payment method and distance category.
+      Supports demand, financial and operational analysis.
+
+    columns:
+      - name: pickup_date
+        description: Calendar date of taxi pickup.
+        data_tests:
+          - not_null
+
+      - name: pickup_hour
+        description: Local pickup hour from 0 to 23.
+
+      - name: pickup_time_band
+        description: Business-defined pickup time classification.
+
+      - name: day_type
+        description: Weekday or weekend classification.
+
+      - name: payment_type_id
+        description: Normalized payment method identifier.
+
+      - name: payment_method
+        description: Payment method display label.
+        data_tests:
+          - not_null
+
+      - name: distance_category
+        description: Existing trip distance classification.
+
+      - name: total_trip_records
+        description: Number of published trip records.
+        data_tests:
+          - not_null
+
+      - name: total_fare_amount
+        description: Total eligible recorded fares in USD.
+
+      - name: total_trip_charge_amount
+        description: Total eligible recorded trip charges in USD.
+
+      - name: total_recorded_tip_amount
+        description: Total eligible recorded tips in USD.
+
+      - name: average_trip_distance_miles
+        description: Average eligible trip distance in miles.
+
+      - name: average_trip_duration_minutes
+        description: Average eligible trip duration in minutes.
+
+      - name: average_passenger_count
+        description: Average of recorded eligible passenger counts.
+
+      - name: flagged_record_percentage
+        description: Percentage of records classified as flagged.
